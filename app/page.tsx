@@ -1,19 +1,21 @@
 import ArchStartup from "./arch-startup";
+import Link from "next/link";
 import Desktop from "./desktop/desktop";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
-import { contact } from "@/lib/portfolio";
+import { person } from "@/lib/seo";
+import StructuredData from "./structured-data";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: "Liem Luttrell", description: site.description, author: { "@id": `${site.url}/#person` } },
-    { "@type": "Person", "@id": `${site.url}/#person`, name: "Liem Luttrell", url: site.url, sameAs: [contact.github, contact.linkedin, contact.devpost] },
+    { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: "Liem Luttrell", alternateName: "EpicLiem", description: site.description, author: { "@id": person["@id"] } },
+    person,
   ],
 };
 
 export default function Home() {
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} /><ArchStartup><Desktop /></ArchStartup></>;
+  return <><StructuredData data={structuredData} /><noscript><p className="portfolio-fallback">Read <Link href="/about">about Liem Luttrell</Link> and his <Link href="/projects">software and engineering projects</Link> without JavaScript.</p></noscript><ArchStartup><Desktop /></ArchStartup></>;
 }

@@ -5,6 +5,7 @@ import { DesktopIcon } from "./desktop-icon";
 import { education, projects } from "@/lib/portfolio";
 import { flowcastMedia } from "@/lib/project-media";
 import Image from "next/image";
+import Link from "next/link";
 
 const query = "(max-width: 767px), (max-width: 1000px) and (max-height: 500px)";
 function subscribe(callback: () => void) {
@@ -69,6 +70,7 @@ export function HandheldHome({ apps, open, openFeatured, hidden }: { apps: Handh
         return <button key={id} onClick={() => open(id)}><span className="pda-app-icon"><DesktopIcon name={id} /></span><span>{handheldLabel(app)}</span></button>;
       })}
     </nav>
+    <Link className="pda-help-link" href="/projects">Read project pages</Link>
     <button className="pda-help-link" onClick={() => open("help")}><DesktopIcon name="help" /><span>Help &amp; controls</span><span aria-hidden="true">›</span></button>
   </section>;
 }

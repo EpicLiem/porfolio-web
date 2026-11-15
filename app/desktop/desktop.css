@@ -232,3 +232,5 @@
   .wm-window { transition:none; animation:none; }
   .wm-window.is-exiting { display:none; }
 }
+.project-page-links { display:flex; flex-wrap:wrap; gap:4px 20px; padding:4px 16px; border-bottom:1px solid var(--frame); font:18px/1.3 var(--font-desktop),monospace; }
+.project-page-links a { display:inline-flex; align-items:center; min-height:44px; color:var(--link); text-underline-offset:3px; }

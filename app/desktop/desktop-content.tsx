@@ -4,6 +4,7 @@ import { ContactForm } from "./portfolio-forms";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { career, contact, projects } from "@/lib/portfolio";
 import { flowcastMedia, notebrewMedia } from "@/lib/project-media";
 
@@ -55,6 +56,7 @@ export function ProjectsWindow({ browser }: { browser?: ProjectBrowserControls }
   </>;
   return <div className="file-manager">
     <div className="project-browser" ref={browserRef}>
+    <nav className="project-page-links" aria-label="Portfolio pages"><Link href="/projects">All project pages</Link><Link href="/about">About &amp; experience</Link><Link href={`/projects/${project.id}`}>{project.name} permalink</Link></nav>
     {browsing ? <section className="project-index" aria-label="Project index">
       <div className="project-index-heading"><span>~/projects</span><span>{projects.length} entries</span></div>
       <nav className="project-index-list" aria-label="All projects">{projects.map((item,index) => <button type="button" key={item.id} aria-label={`Read ${item.name}`} onClick={() => selectProject(index)}><span className="project-index-number" aria-hidden="true">{String(index+1).padStart(2,"0")}</span><span className="project-index-copy"><strong>{item.name}</strong><span className="project-index-category">{item.category}</span><span className="project-index-summary">{item.summary}</span></span><span className="project-index-arrow" aria-hidden="true">›</span></button>)}</nav>

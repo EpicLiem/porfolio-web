@@ -19,6 +19,7 @@
     "test:admin": "tsx --test lib/admin.test.ts",
     "test:chess": "tsx --test lib/chess/*.test.ts",
     "test:terminal": "tsx --test lib/terminal/*.test.ts",
+    "test:seo": "tsx scripts/check-seo.ts",
     "ensure:chess": "node scripts/ensure-chess-assets.mjs",
     "test:chess-assets": "node --test scripts/ensure-chess-assets.test.mjs"
   },

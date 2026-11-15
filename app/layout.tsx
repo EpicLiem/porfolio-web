@@ -32,7 +32,11 @@ export const metadata: Metadata = {
   title: { default: site.title, template: "%s | Liem Luttrell" },
   description: site.description,
   authors: [{ name: "Liem Luttrell", url: site.url }],
-  robots: { index: !isPreview, follow: !isPreview },
+  robots: { index: !isPreview, follow: !isPreview, googleBot: { index: !isPreview, follow: !isPreview, "max-image-preview": "large" } },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
