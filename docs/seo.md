@@ -24,6 +24,8 @@ The verification tokens are optional and documented in `.env.example`. Use the v
 
 For Bing URL notifications, the site's public IndexNow ownership file is `/42283285095afc5a163e926344ec5b21.txt`. Keep this file deployed while the key is in use. Submit only changed public URLs from the canonical host to `https://www.bing.com/indexnow` using the [IndexNow protocol](https://www.indexnow.org/documentation). A 200 response confirms receipt; 202 means key validation is still pending. Neither response establishes that a URL is indexed. IndexNow URL notifications are separate from sitemap submission inside Bing Webmaster Tools and do not submit to Google.
 
+Bing Webmaster Tools also uses `/BingSiteAuth.xml` to verify the canonical site's ownership. Retain this file after verification. Its public verification code is distinct from the private Bing API key; API keys must never be committed.
+
 ## Verification
 
 Run the production server, then the repeatable HTTP assertions:
