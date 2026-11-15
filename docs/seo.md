@@ -20,7 +20,9 @@ JSON-LD describes the WebSite and Person on the homepage, a ProfilePage on `/abo
 4. In [Bing Webmaster Tools](https://www.bing.com/webmasters/), import the verified Search Console property, or verify with the HTML token in `BING_SITE_VERIFICATION` and redeploy. Submit the same sitemap.
 5. Check indexing/canonical reports and Core Web Vitals as real traffic accumulates. Use the [Rich Results Test](https://search.google.com/test/rich-results) for supported markup; valid schema alone does not establish eligibility or indexing. Local checks do not establish field performance or rankings.
 
-The verification tokens are optional and documented in `.env.example`. Do not invent token values. No Search Console/Bing account, DNS record, or production deployment was changed by this implementation.
+The verification tokens are optional and documented in `.env.example`. Use the values issued by Google/Bing. The SEO pages were published to production after approval. Search Console account verification and sitemap submission require authenticated access; DNS was not changed.
+
+For Bing URL notifications, the site's public IndexNow ownership file is `/42283285095afc5a163e926344ec5b21.txt`. Keep this file deployed while the key is in use. Submit only changed public URLs from the canonical host to `https://www.bing.com/indexnow` using the [IndexNow protocol](https://www.indexnow.org/documentation). A 200 response confirms receipt; 202 means key validation is still pending. Neither response establishes that a URL is indexed. IndexNow URL notifications are separate from sitemap submission inside Bing Webmaster Tools and do not submit to Google.
 
 ## Verification
 
