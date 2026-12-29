@@ -81,9 +81,11 @@ assert.match(robots, preview ? /Disallow: \/\s/ : /Allow: \/\s/, "crawler access
 assert.ok(robots.includes(`Sitemap: ${site.url}/sitemap.xml`));
 const admin = await (await get("/admin")).text();
 assert.match(admin, /name="robots" content="noindex, nofollow/, "admin stays noindex");
-await get("/blog/does-not-exist", 404);
-await get("/projects/does-not-exist", 404);
-await get("/does-not-exist", 404);
+for (const path of ["/blog/does-not-exist", "/projects/does-not-exist", "/does-not-exist"]) {
+  const html = await (await get(path, 404)).text();
+  assert.match(html, /<h1>.*Page not found<\/h1>/, `${path}: custom error page`);
+  assert.match(html, /name="robots" content="noindex/, `${path}: excluded from search`);
+}
 const redirect = await fetch(new URL("/desktop", base), { redirect: "manual" });
 assert.equal(redirect.status, 308, "legacy desktop redirects permanently");
 assert.equal(new URL(redirect.headers.get("location")!, base).pathname, "/");

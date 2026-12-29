@@ -13,6 +13,8 @@ function headingId(text: string) {
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return blogPosts.map(({ slug }) => ({ slug }));
 }

@@ -175,3 +175,13 @@ body:has(.portfolio-document) { background:#34454C; }
   .document-experience .document-meta>span { display:block; }
   .document-experience .document-meta>.document-separator { display:none; }
 }
+
+/* Missing pages */
+.document-window:has(.document-missing) { max-width:720px; margin-inline:auto; }
+.document-window:has(.document-missing) .document-body { display:grid; place-items:center; }
+.document-missing { text-align:center; padding:clamp(12px,5vh,56px) 0; }
+.document-missing h1 span { display:block; color:var(--accent); font-size:clamp(6rem,16vw,10rem); line-height:1; margin-bottom:16px; }
+.document-missing h1 span::after { content:""; display:inline-block; width:.42em; height:.76em; margin-left:.12em; background:var(--accent); mask:url('/desktop/rumda/catsit.svg') center / contain no-repeat; }
+.document-missing p { color:var(--muted); }
+.document-missing a { display:inline-flex; align-items:center; min-height:44px; margin-top:8px; padding:0 18px; border-radius:5px; background:var(--accent); color:var(--inset); box-shadow:3px 3px var(--inset); text-decoration:none; }
+.document-missing a:hover { background:var(--ink); color:var(--inset); }
