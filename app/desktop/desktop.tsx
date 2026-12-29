@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { preload } from "react-dom";
 import dynamic from "next/dynamic";
 import { contact } from "@/lib/portfolio";
@@ -27,6 +27,7 @@ const apps = [
   { id: "about", label: "Terminal", keywords: "shell bash bio about education readme commands", file: "~" },
   { id: "projects", label: "Projects", keywords: "flowcast notebrew micropantry emp code", file: "projects/" },
   { id: "experience", label: "Experience", keywords: "career work honeycake internships", file: "experience/" },
+  { id: "blog", label: "Blog", keywords: "posts writing articles", file: "blog/" },
   { id: "contact", label: "Contact", keywords: "email message form", file: "contact.txt" },
   { id: "guestbook", label: "Guestbook", keywords: "visitors sign comments", file: "guestbook" },
   { id: "chess", label: "Play Liemfish", keywords: "chess game ai maia liemfish", file: "chess" },
@@ -36,13 +37,14 @@ const initialWindows: InitialDesktopWindow[] = [
   { id: "about", title: "liem@portfolio: ~", x: 20, y: 80, width: 450, height: 340 },
   { id: "experience", title: "~/experience", x: 570, y: 0, width: 650, height: 470, open: false },
   { id: "projects", title: "~/projects", x: 100, y: 460, width: 620, height: 320 },
+  { id: "blog", title: "~/blog", x: 240, y: 120, width: 560, height: 360, open: false },
   { id: "contact", title: "contact.txt", x: 260, y: 200, width: 480, height: 300, open: false },
   { id: "guestbook", title: "guestbook", x: 260, y: 200, width: 480, height: 400, open: false },
   { id: "chess", title: "chess · liemfish", x: 120, y: 40, width: 800, height: 680, open: false },
   { id: "help", title: "keybindings.txt", x: 360, y: 120, width: 510, height: 420, open: false },
 ];
 
-export default function Desktop() {
+export default function Desktop({ blog }: { blog: ReactNode }) {
   const handheld = useHandheld();
   const shellRef = useRef<HTMLDivElement>(null);
   const [mobileHistory, setMobileHistory] = useState(["home"]);
@@ -230,10 +232,11 @@ export default function Desktop() {
     else { (hiddenWindows.current.length ? hiddenWindows.current : ["about", "help"]).forEach(manager.actions.open); hiddenWindows.current = []; }
   }
   const content = {
+    blog: <section className="blog-window"><h2>Blog</h2>{blog}</section>,
     about: <TerminalWindow touchControls={handheld} compact={(manager.windows.find(item => item.id === "about")?.height ?? Infinity) <= 380} open={openApp} onEffect={name => setEffect({ name, id: ++effectSequence.current })} />, projects: <ProjectsWindow key={featuredProjectVisit} browser={handheld ? { browsing:projectIndexOpen, onBrowse:() => { setProjectIndexOpen(true); setProjectIndexBack(false); }, onRead:() => { setProjectIndexOpen(false); setProjectIndexBack(true); } } : undefined} />, experience: <ExperienceWindow />, contact: <ContactWindow />, help: handheld ? <HandheldHelp /> : <HelpWindow />, guestbook: <GuestbookWindow />, chess: <ChessWindow />,
   };
   const activeApp = apps.find(app => app.id === manager.activeId);
-  const readingApp = handheld && !mobileHome && ["projects", "experience", "help"].includes(manager.activeId ?? "");
+  const readingApp = handheld && !mobileHome && ["projects", "experience", "blog", "help"].includes(manager.activeId ?? "");
   const introduction = manager.windows.find(item => item.id === "about");
   const visibleWindows = manager.windows.filter(item => manager.isVisible(item.id));
   const stackedPortfolio = !handheld && visibleWindows.length === 2 && visibleWindows.some(item => item.id === "projects" && introduction && item.x === introduction.x && item.y !== introduction.y) && manager.isVisible("about");

@@ -1,3 +1,4 @@
+import PostList from "./(content)/blog/post-list";
 import ArchStartup from "./arch-startup";
 import Link from "next/link";
 import Desktop from "./desktop/desktop";
@@ -17,5 +18,5 @@ const structuredData = {
 };
 
 export default function Home() {
-  return <><StructuredData data={structuredData} /><noscript><p className="portfolio-fallback">Read <Link href="/about">about Liem Luttrell</Link> and his <Link href="/projects">software and engineering projects</Link> without JavaScript.</p></noscript><ArchStartup><Desktop /></ArchStartup></>;
+  return <><StructuredData data={structuredData} /><noscript><p className="portfolio-fallback">Read <Link href="/about">about Liem Luttrell</Link>, his <Link href="/blog">blog</Link>, and his <Link href="/projects">software and engineering projects</Link> without JavaScript.</p></noscript><ArchStartup><Desktop blog={<PostList />} /></ArchStartup></>;
 }

@@ -70,6 +70,7 @@ export function HandheldHome({ apps, open, openFeatured, hidden }: { apps: Handh
         return <button key={id} onClick={() => open(id)}><span className="pda-app-icon"><DesktopIcon name={id} /></span><span>{handheldLabel(app)}</span></button>;
       })}
     </nav>
+    <button className="pda-help-link" onClick={() => open("blog")}><DesktopIcon name="blog" /><span>Blog</span><span aria-hidden="true">›</span></button>
     <Link className="pda-help-link" href="/projects">Read project pages</Link>
     <button className="pda-help-link" onClick={() => open("help")}><DesktopIcon name="help" /><span>Help &amp; controls</span><span aria-hidden="true">›</span></button>
   </section>;

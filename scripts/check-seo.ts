@@ -1,10 +1,11 @@
+import { blogPosts } from "../lib/blog";
 import assert from "node:assert/strict";
 import { projects, career } from "../lib/portfolio";
 import { site } from "../lib/site";
 
 const base = process.argv.find(value => /^https?:\/\//.test(value)) ?? "http://localhost:3000";
 const preview = process.argv.includes("--preview");
-const paths = ["/", "/about", "/projects", ...projects.map(project => `/projects/${project.id}`)];
+const paths = ["/", "/about", "/blog", ...blogPosts.map(post => `/blog/${post.slug}`), "/projects", ...projects.map(project => `/projects/${project.id}`)];
 const titles = new Set<string>();
 const descriptions = new Set<string>();
 const images = new Set<string>();
@@ -60,6 +61,8 @@ for (const path of paths) {
   const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, "");
   const anchors = [...visible.matchAll(/<a\b[^>]*>/g)].map(([tag]) => attributes(tag).href).filter((href): href is string => !!href?.startsWith("/") && !href.startsWith("//"));
   anchors.forEach(href => links.add(href));
+  assert.ok(anchors.includes("/blog"), `${path}: crawlable blog index`);
+  if (path === "/blog") for (const post of blogPosts) assert.ok(anchors.includes(`/blog/${post.slug}`));
   if (path === "/" || path === "/projects") assert.ok(anchors.includes("/projects"), `${path}: crawlable project index`);
   if (path === "/projects") for (const project of projects) assert.ok(anchors.includes(`/projects/${project.id}`), `${path}: link to ${project.id}`);
   if (path === "/about") for (const job of career) assert.ok(visible.includes(job.name), `${path}: ${job.name} rendered without JavaScript`);
@@ -78,6 +81,7 @@ assert.match(robots, preview ? /Disallow: \/\s/ : /Allow: \/\s/, "crawler access
 assert.ok(robots.includes(`Sitemap: ${site.url}/sitemap.xml`));
 const admin = await (await get("/admin")).text();
 assert.match(admin, /name="robots" content="noindex, nofollow/, "admin stays noindex");
+await get("/blog/does-not-exist", 404);
 await get("/projects/does-not-exist", 404);
 await get("/does-not-exist", 404);
 const redirect = await fetch(new URL("/desktop", base), { redirect: "manual" });

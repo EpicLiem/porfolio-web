@@ -44,3 +44,9 @@ Design and asset notes: [desktop](docs/desktop-design.md).
 ## Previous version
 
 The previous version, including the reviewed bug fixes, is preserved at commit `cd95a6e` on `fix/portfolio-website-corrections`. This worktree uses `redesign/v2`; creating it did not change or deploy `main`.
+
+## Publishing a blog post
+
+Save the post as `content/blog/<slug>.md` using a unique lowercase, hyphenated slug. Start with `# Title` on the first line and use `##` for sections. Add the matching `slug`, a `date` in YYYY-MM-DD format, and a unique `summary` longer than 40 characters to the `posts` array in `lib/blog.ts`. Every entry is public immediately, including future dates. Keep drafts outside this array.
+
+The desktop and pocket lists, `/blog`, `/blog/<slug>`, and the sitemap update automatically. Posts appear newest first. With the local server running, run `npm run test:seo` to check the routes and metadata.

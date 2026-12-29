@@ -24,6 +24,7 @@ const appStages: Record<string, WindowBounds> = {
   about: { width:900, height:660 },
   projects: { width:920, height:780 },
   experience: { width:920, height:520 },
+  blog: { width:760, height:520 },
   contact: { width:1100, height:590 },
   help: { width:1040, height:760 },
   guestbook: { width:760, height:640 },
